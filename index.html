@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Kelas 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Schoolbell&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="panel">
+  <div class="top"><h1>Ruang Kelas 3D</h1><button id="tgl" aria-label="Buka atau tutup panel">Panel</button></div>
+  <div class="body">
+    <h2>Objek terpilih</h2>
+    <div id="sel">Klik sebuah benda di adegan.</div>
+    <div class="row"><button id="mT" class="on">Pindah</button><button id="mR">Putar</button><button id="mS">Skala</button></div>
+    <div class="row"><button id="rL" title="Putar 15° ke kiri">↺ 15°</button><button id="rR" title="Putar 15° ke kanan">↻ 15°</button><button id="sM">Skala −</button><button id="sP">Skala +</button><button id="rst">Reset objek</button></div>
+
+    <h2>Kamera</h2>
+    <div class="row"><button id="vF">Tampak depan</button><button id="vT">Tampak atas</button><button id="proj">Perspektif</button></div>
+
+    <h2>Pencahayaan</h2>
+    <div class="row"><button id="day" class="on">Siang</button><button id="night">Malam</button></div>
+    <label>Matahari<input type="range" id="sunI" min="0" max="2.5" step=".01"><input type="color" id="sunC"></label>
+    <label>Lampu<input type="range" id="lampI" min="0" max="3" step=".01"><input type="color" id="lampC"></label>
+    <label class="f">Ambient<input type="range" id="ambI" min="0" max="1.5" step=".01"></label>
+    <label class="f">Arah matahari<input type="range" id="sunT" min="0" max="1" step=".005"></label>
+    <div class="row"><button id="sunAuto">Matahari bergerak otomatis</button></div>
+
+    <h2>Shading</h2>
+    <select id="shade" aria-label="Jenis shading">
+      <option value="standard">Standard (PBR)</option><option value="phong">Phong</option>
+      <option value="lambert">Lambert</option><option value="flat">Flat shading</option><option value="basic">Basic (tanpa cahaya)</option>
+    </select>
+
+    <h2>Foto anggota</h2>
+    <label class="f">Foto 1<input type="file" accept="image/*" data-i="0"></label>
+    <label class="f">Foto 2<input type="file" accept="image/*" data-i="1"></label>
+    <label class="f">Foto 3<input type="file" accept="image/*" data-i="2"></label>
+  </div>
+</div>
+<div id="hint">Seret untuk memutar, scroll untuk zoom, klik benda untuk memilih.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/TransformControls.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/lighting.js"></script>
+<script src="js/interaction.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
